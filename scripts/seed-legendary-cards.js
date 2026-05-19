@@ -17,8 +17,8 @@ const LEGENDARY_CARDS = [
     attack_power: 88,
     defense_power: 92,
     special_ability: "Divine Judgment",
-    image_url: "ipfs://bafybeigrc27kzz75mevdja4fuijxyi542rpfpdfcmonjzmhzsgvicm4bii",
-    metadata_uri: "ipfs://bafkreiejyue6n746ebtek3nqyaltes6ow6vrxztbcedqmcfi3ecjl5gyle",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeigrc27kzz75mevdja4fuijxyi542rpfpdfcmonjzmhzsgvicm4bii",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreibi6avlfbavkkyylnbstdym62vaz74f52xrig3zyyqme65xd6uc64",
   },
   {
     card_id: 25,
@@ -28,8 +28,8 @@ const LEGENDARY_CARDS = [
     attack_power: 98,
     defense_power: 85,
     special_ability: "Primordial Cataclysm",
-    image_url: "ipfs://bafybeignau4notmubxzrjzzgsqd7itfpponmzhr6y65rwaq2pyt57wu4iy",
-    metadata_uri: "ipfs://bafkreidi65r7lsp3xyilickxqvkycgjnkp3xhzhh5cg47wxybwwgqieypi",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeignau4notmubxzrjzzgsqd7itfpponmzhr6y65rwaq2pyt57wu4iy",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreicwtzxgxagb65qf5wezznptl4h6swss5chf74jeqc34d4bq4lnw7y",
   },
   {
     card_id: 26,
@@ -39,8 +39,8 @@ const LEGENDARY_CARDS = [
     attack_power: 95,
     defense_power: 88,
     special_ability: "Soulrender",
-    image_url: "ipfs://bafybeifttcw73n5uhl75dihg3u6fknlq75coqpq7q5da5dsuepc446dmum",
-    metadata_uri: "ipfs://bafkreigf5gbfefsfzj5q7jle7qn4ugl5xb6rijdhnwvdpw5pk2bjcs6v5y",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeifttcw73n5uhl75dihg3u6fknlq75coqpq7q5da5dsuepc446dmum",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreihgpukkqie2wcpgi75is6qygfeuzwswrdwbjqipwvwzpgdqledzau",
   },
   {
     card_id: 27,
@@ -50,8 +50,8 @@ const LEGENDARY_CARDS = [
     attack_power: 82,
     defense_power: 96,
     special_ability: "Cosmic Truth",
-    image_url: "ipfs://bafybeibkqvq5klezchahm7kv5lepch3kqhi3iwtcfqhc64vgh3xzgwlrly",
-    metadata_uri: "ipfs://bafkreigdtc4epwhmqtashlzpg6iqkx5ktpfn5bsg3oftrio2zq6msmrz64",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeibkqvq5klezchahm7kv5lepch3kqhi3iwtcfqhc64vgh3xzgwlrly",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreicoule7jnp4f6b4noqwhsfcogjhymyybqreetlvpyrvdvysjpma6a",
   },
   {
     card_id: 28,
@@ -61,8 +61,8 @@ const LEGENDARY_CARDS = [
     attack_power: 96,
     defense_power: 78,
     special_ability: "Fate Severing",
-    image_url: "ipfs://bafybeifqo6a64a3olrlakyocsqtsuwx4y35kshi47tv33w2jydrinvzsu4",
-    metadata_uri: "ipfs://bafkreify4mvvypisbvolobgytv732ytx4crvmt22wfdhd2ubpmglz75piq",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeifqo6a64a3olrlakyocsqtsuwx4y35kshi47tv33w2jydrinvzsu4",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreidc57luzvylzrpaqx7ulh63dasqt2zmoqrxai7ofqjkawkvnqv6sm",
   },
 ];
 

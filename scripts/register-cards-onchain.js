@@ -121,11 +121,23 @@ async function main() {
         // Card doesn't exist, proceed to create
       }
 
-      // Create card on-chain
+      // Create card on-chain with aggressive gas
       console.log(`[REGISTER] Card #${cardId} "${card.name}" (${card.rarity})...`);
       
       try {
-        const tx = await nftContract.createCard(cardId, rarity, tokenUri);
+        // Get current gas prices and add premium for faster confirmation
+        const feeData = await provider.getFeeData();
+        
+        // Aggressive gas: 50% higher than current for fast confirmation
+        const maxFeePerGas = feeData.maxFeePerGas * 150n / 100n;
+        const maxPriorityFeePerGas = feeData.maxPriorityFeePerGas * 200n / 100n; // 2x priority fee
+        
+        console.log(`  Gas: maxFee=${ethers.formatUnits(maxFeePerGas, 'gwei')} gwei, priority=${ethers.formatUnits(maxPriorityFeePerGas, 'gwei')} gwei`);
+        
+        const tx = await nftContract.createCard(cardId, rarity, tokenUri, {
+          maxFeePerGas,
+          maxPriorityFeePerGas,
+        });
         console.log(`  TX: ${tx.hash}`);
         
         const receipt = await tx.wait();

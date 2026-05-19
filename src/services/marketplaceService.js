@@ -5,6 +5,7 @@ const {
   treasuryWallet,
   provider,
   ethers,
+  getAggressiveGasSettings,
 } = require("../config/blockchain");
 const config = require("../config");
 const { calculatePlatformFee, normalizeAddress } = require("../utils/helpers");
@@ -102,12 +103,14 @@ async function cancelListing(listingId, userId) {
         throw new Error("Treasury wallet not configured");
       }
 
+      const gasSettings = await getAggressiveGasSettings();
       const tx = await nftContractTreasury.safeTransferFrom(
         config.treasuryWalletAddress,
         sellerWallet,
         listing.card_id,
         listing.quantity,
-        "0x"
+        "0x",
+        gasSettings
       );
 
       const receipt = await tx.wait();
@@ -193,12 +196,14 @@ async function buyListing(listingId, buyerId, buyerWallet, paymentTxHash) {
       throw new Error("Treasury wallet not configured");
     }
 
+    const gasSettings = await getAggressiveGasSettings();
     const nftTx = await nftContractTreasury.safeTransferFrom(
       config.treasuryWalletAddress,
       buyerWallet,
       listing.card_id,
       listing.quantity,
-      "0x"
+      "0x",
+      gasSettings
     );
 
     const nftReceipt = await nftTx.wait();
@@ -209,6 +214,7 @@ async function buyListing(listingId, buyerId, buyerWallet, paymentTxHash) {
     const payoutTx = await treasuryWallet.sendTransaction({
       to: listing.seller_wallet,
       value: sellerPayment,
+      ...gasSettings,
     });
 
     const payoutReceipt = await payoutTx.wait();

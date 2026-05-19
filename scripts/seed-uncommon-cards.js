@@ -17,8 +17,8 @@ const UNCOMMON_CARDS = [
     attack_power: 52,
     defense_power: 38,
     special_ability: "Inferno Burst",
-    image_url: "ipfs://bafybeifhcj45vdqdk22ukakdnstezymtnfjf4btcmh3bgdcrsprti6zmje",
-    metadata_uri: "ipfs://bafkreihnahxwc5k3jcnawwhvqm5znhlximj4hz56yhejhl3drbimhlui5m",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeifhcj45vdqdk22ukakdnstezymtnfjf4btcmh3bgdcrsprti6zmje",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreigz5mujoc26tth5di7g654h6updzohzjs6uofeh3jbj433kajqns4",
   },
   {
     card_id: 13,
@@ -28,8 +28,8 @@ const UNCOMMON_CARDS = [
     attack_power: 48,
     defense_power: 42,
     special_ability: "Mist Arrow",
-    image_url: "ipfs://bafybeiayruofpew6sjtjcjg26pdx7sd5bc7jrr6svs5ne2avpx3zjijn74",
-    metadata_uri: "ipfs://bafkreig5duon65plliy5mk3nzpyopbkxveidw4lmh2vunhqbe33jz4dflm",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeiayruofpew6sjtjcjg26pdx7sd5bc7jrr6svs5ne2avpx3zjijn74",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreifg6usemuegpgc5bsn2r4ewrnj5qo4rxj3ul4xrbafkztagu5lsia",
   },
   {
     card_id: 14,
@@ -39,8 +39,8 @@ const UNCOMMON_CARDS = [
     attack_power: 50,
     defense_power: 40,
     special_ability: "Wind Slash",
-    image_url: "ipfs://bafybeietmmac2lntqrpbxrqz3towxzm5gzya6iswcglztjx7f35i5d25qu",
-    metadata_uri: "ipfs://bafkreiebvbwi3xec6miotywabwprhmyxxt35bkrm4izxav6i2b24qzv464",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeietmmac2lntqrpbxrqz3towxzm5gzya6iswcglztjx7f35i5d25qu",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreifnleummmtuldd2v7poser6ok3om4u5stvue3dcicfm3ch7pf5fcy",
   },
   {
     card_id: 15,
@@ -50,8 +50,8 @@ const UNCOMMON_CARDS = [
     attack_power: 44,
     defense_power: 54,
     special_ability: "Ancient Roots",
-    image_url: "ipfs://bafybeide7d522lu64fujztnhoxckyqlht7x3noaxdmkaaepakpa3jejdzy",
-    metadata_uri: "ipfs://bafkreidj5gr4xhem2w7rbjel2zcsfu76ruxmbipzpkfmfczzu4k5pjdiqm",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeide7d522lu64fujztnhoxckyqlht7x3noaxdmkaaepakpa3jejdzy",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreiauqj6stkvrcjbq25xntitv2masfgyybpjh4ndqfrf2slrsfmjxke",
   },
   {
     card_id: 16,
@@ -61,8 +61,8 @@ const UNCOMMON_CARDS = [
     attack_power: 55,
     defense_power: 35,
     special_ability: "Shadow Strike",
-    image_url: "ipfs://bafybeidl4sda2s227xc5upohwjcebfs5qf7z7gecuualfno6eymel4xfei",
-    metadata_uri: "ipfs://bafkreigw2q3jjhg6gyojaz57jbsqcayzktr5plrc7ytwk37ll5tkcgm2u4",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeidl4sda2s227xc5upohwjcebfs5qf7z7gecuualfno6eymel4xfei",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreic4lbtz37vljla3stnnkmftuh2gvim54xijf4g75be4swmmjghrjq",
   },
 ];
 

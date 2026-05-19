@@ -17,8 +17,8 @@ const RARE_CARDS = [
     attack_power: 68,
     defense_power: 52,
     special_ability: "Frozen Heart",
-    image_url: "ipfs://bafybeidbcfzpij5v36jlowneatuvd2vuhx5ugebqja5myy6wqy4dr7bqzm",
-    metadata_uri: "ipfs://bafkreigswntsoua2q4xzwkwf7eajfw7x5rlds6lbft2vwmepgtbsx4bzru",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeidbcfzpij5v36jlowneatuvd2vuhx5ugebqja5myy6wqy4dr7bqzm",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreidnjigdztceu3er5fq3y6rk6dno3rdbqnxmpx7ebefd3e4eaqhise",
   },
   {
     card_id: 18,
@@ -28,8 +28,8 @@ const RARE_CARDS = [
     attack_power: 58,
     defense_power: 70,
     special_ability: "Starlight Blessing",
-    image_url: "ipfs://bafybeihjqyfarqbrbppzaxl7csiipgvhuqg3dgfs4wuxndlj55s3jmdwsi",
-    metadata_uri: "ipfs://bafkreigb5j2bs57yr3lxm3jpc6ocptg74a7gqrjfxktrnfwme5n5dep7oe",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeihjqyfarqbrbppzaxl7csiipgvhuqg3dgfs4wuxndlj55s3jmdwsi",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreiead2ts6urd4tkjphmpy63qffqg7gxkuugiwlkzrcgfxpl47dkequ",
   },
   {
     card_id: 19,
@@ -39,8 +39,8 @@ const RARE_CARDS = [
     attack_power: 72,
     defense_power: 48,
     special_ability: "World Tree Arrow",
-    image_url: "ipfs://bafybeichna3omkfwhg65oh5t6jjbk62tchhctvnkg3whwfed2ouvajgbqe",
-    metadata_uri: "ipfs://bafkreigenb7hdzcusvoc2a3le3najdfmn65xhq5sbffoojlop4k2glnaa4",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeichna3omkfwhg65oh5t6jjbk62tchhctvnkg3whwfed2ouvajgbqe",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreihoioadtpl7nwbxepi3u3myvmqc67uwfh2ouzh43e2ddusizfowqu",
   },
   {
     card_id: 20,
@@ -50,8 +50,8 @@ const RARE_CARDS = [
     attack_power: 75,
     defense_power: 55,
     special_ability: "Infernal Blade",
-    image_url: "ipfs://bafybeihavak2fo3boc4hnaaleu6k624jmljwolncp3ezwrw4bj662of4de",
-    metadata_uri: "ipfs://bafkreibetrlo7yhewfird4lpdscjlnxwuwncsuwul2pnny2jry2evkfmim",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeihavak2fo3boc4hnaaleu6k624jmljwolncp3ezwrw4bj662of4de",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreigbrehomq2id7sya6kn4lurxzcmcojbv7nh4ko6zl4rr4o67ra3zu",
   },
   {
     card_id: 21,
@@ -61,8 +61,8 @@ const RARE_CARDS = [
     attack_power: 78,
     defense_power: 50,
     special_ability: "Bloodfang Rage",
-    image_url: "ipfs://bafybeibitzb3kw6vk2avizcfbaxyjerqouc5hyva6o3vm6jod265pzy6v4",
-    metadata_uri: "ipfs://bafkreifpv4lk6awmxr6ioiq3ek3oeompxqsr5lirf5jeabf2tithrhqy4a",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeibitzb3kw6vk2avizcfbaxyjerqouc5hyva6o3vm6jod265pzy6v4",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreic66boc7sdbxvusx32gm5khlqub7eto6swtcspvgfgtltpwtipmby",
   },
   {
     card_id: 22,
@@ -72,8 +72,8 @@ const RARE_CARDS = [
     attack_power: 76,
     defense_power: 58,
     special_ability: "Cleaving Strike",
-    image_url: "ipfs://bafybeibiirbsddejymfcrvix533q6vw2stffbpcjcf6u5ivubf2frklnea",
-    metadata_uri: "ipfs://bafkreiebkjlqcyitbk7otzukjvvjjhin2ih4keebusxpmkkat4xfo25huy",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeibiirbsddejymfcrvix533q6vw2stffbpcjcf6u5ivubf2frklnea",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreicthv5opg47ak4uqql75vlsjtf2pm3ppadkmzlccdeueurdcmjlfa",
   },
   {
     card_id: 23,
@@ -83,8 +83,8 @@ const RARE_CARDS = [
     attack_power: 62,
     defense_power: 82,
     special_ability: "Earthen Fortress",
-    image_url: "ipfs://bafybeieo2miqpu32boavy47glhgnubp5nqidbawqwwyvqbm4y4v6un2pji",
-    metadata_uri: "ipfs://bafkreie4tv3rqxtllg66gtjo5r5oqkljc62vikz6okrsds2ru6bfo7ykiu",
+    image_url: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafybeieo2miqpu32boavy47glhgnubp5nqidbawqwwyvqbm4y4v6un2pji",
+    metadata_uri: "https://amethyst-efficient-orca-899.mypinata.cloud/ipfs/bafkreiae2u3kbtzedpze2qo7ljtt2a4wms34vws3bikbow5wylxuit3hii",
   },
 ];
 

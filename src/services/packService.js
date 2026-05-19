@@ -1,5 +1,5 @@
 const { pool, withTransaction } = require("../config/database");
-const { nftContractWithSigner, ethers } = require("../config/blockchain");
+const { nftContractWithSigner, ethers, getAggressiveGasSettings } = require("../config/blockchain");
 const config = require("../config");
 const { rollCardRarity, getWeekNumber, getRarityIndex } = require("../utils/helpers");
 
@@ -216,12 +216,16 @@ async function mintCard(userId, walletAddress, packCardId) {
       throw new Error("NFT contract not configured for minting");
     }
 
-    // Mint NFT on blockchain
+    // Get aggressive gas settings for faster confirmation
+    const gasSettings = await getAggressiveGasSettings();
+
+    // Mint NFT on blockchain with aggressive gas
     const tx = await nftContractWithSigner.mintCard(
       walletAddress,
       cardId,
       1,
-      "0x"
+      "0x",
+      gasSettings
     );
 
     const receipt = await tx.wait();

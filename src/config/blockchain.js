@@ -88,6 +88,23 @@ function getProvider() {
 }
 
 /**
+ * Get aggressive gas settings for faster transaction confirmation
+ * @returns {Promise<{maxFeePerGas: bigint, maxPriorityFeePerGas: bigint}>}
+ */
+async function getAggressiveGasSettings() {
+  const feeData = await provider.getFeeData();
+  
+  // Aggressive: 50% higher maxFee, 2x priority fee
+  const maxFeePerGas = feeData.maxFeePerGas * 150n / 100n;
+  const maxPriorityFeePerGas = feeData.maxPriorityFeePerGas * 200n / 100n;
+  
+  return {
+    maxFeePerGas,
+    maxPriorityFeePerGas,
+  };
+}
+
+/**
  * Send ETH from betting wallet to winner
  */
 async function sendBettingPayout(toAddress, amountEth) {
@@ -96,10 +113,12 @@ async function sendBettingPayout(toAddress, amountEth) {
   }
 
   const amountWei = ethers.parseEther(amountEth.toString());
+  const gasSettings = await getAggressiveGasSettings();
   
   const tx = await bettingWallet.sendTransaction({
     to: toAddress,
     value: amountWei,
+    ...gasSettings,
   });
 
   const receipt = await tx.wait();
@@ -142,6 +161,7 @@ module.exports = {
   nftContractWithSigner,
   warTokenContract,
   getNFTContractWithTreasury,
+  getAggressiveGasSettings,
   testConnection,
   initBlockchain,
   sendBettingPayout,
