@@ -191,35 +191,42 @@ async function purchasePack(userId, packTypeName, transactionHash, priceEth) {
 
 /**
  * Mint NFT card to user's wallet
+ * Note: Blockchain calls are done OUTSIDE transaction to avoid connection timeout
  */
 async function mintCard(userId, walletAddress, packCardId) {
-  return withTransaction(async (connection) => {
-    // Get pack card info
-    const [packCards] = await connection.execute(
-      `SELECT pc.*, c.card_id as on_chain_card_id, c.rarity as card_rarity
-       FROM pack_cards pc
-       JOIN cards c ON pc.card_id = c.card_id
-       JOIN user_packs up ON pc.user_pack_id = up.id
-       WHERE pc.id = ? AND up.user_id = ? AND pc.is_minted = FALSE`,
-      [packCardId, userId]
-    );
+  // Step 1: Validate and lock the card (quick DB operation)
+  const [packCards] = await pool.execute(
+    `SELECT pc.*, c.card_id as on_chain_card_id, c.rarity as card_rarity
+     FROM pack_cards pc
+     JOIN cards c ON pc.card_id = c.card_id
+     JOIN user_packs up ON pc.user_pack_id = up.id
+     WHERE pc.id = ? AND up.user_id = ? AND pc.is_minted = FALSE
+     FOR UPDATE`,
+    [packCardId, userId]
+  );
 
-    if (packCards.length === 0) {
-      throw new Error("Card not found or already minted");
-    }
+  if (packCards.length === 0) {
+    throw new Error("Card not found or already minted");
+  }
 
-    const packCard = packCards[0];
-    const cardId = packCard.on_chain_card_id;
-    const rarity = getRarityIndex(packCard.card_rarity);
+  const packCard = packCards[0];
+  const cardId = packCard.on_chain_card_id;
+  const rarity = getRarityIndex(packCard.card_rarity);
 
-    if (!nftContractWithSigner) {
-      throw new Error("NFT contract not configured for minting");
-    }
+  if (!nftContractWithSigner) {
+    throw new Error("NFT contract not configured for minting");
+  }
 
-    // Get aggressive gas settings for faster confirmation
+  // Step 2: Mark as "minting" to prevent double-mint (quick DB)
+  await pool.execute(
+    "UPDATE pack_cards SET is_minted = TRUE WHERE id = ? AND is_minted = FALSE",
+    [packCardId]
+  );
+
+  // Step 3: Do blockchain mint (can take 15-60+ seconds) - NO DB connection held
+  let txHash;
+  try {
     const gasSettings = await getAggressiveGasSettings();
-
-    // Mint NFT on blockchain with aggressive gas
     const tx = await nftContractWithSigner.mintCard(
       walletAddress,
       cardId,
@@ -229,43 +236,50 @@ async function mintCard(userId, walletAddress, packCardId) {
     );
 
     const receipt = await tx.wait();
-    const txHash = receipt.hash;
-
-    // Update pack card as minted
-    await connection.execute(
-      "UPDATE pack_cards SET is_minted = TRUE, mint_transaction_hash = ?, minted_at = NOW() WHERE id = ?",
-      [txHash, packCardId]
+    txHash = receipt.hash;
+  } catch (blockchainError) {
+    // Rollback the is_minted flag if blockchain fails
+    await pool.execute(
+      "UPDATE pack_cards SET is_minted = FALSE WHERE id = ?",
+      [packCardId]
     );
+    throw new Error(`Blockchain mint failed: ${blockchainError.message}`);
+  }
 
-    // Update or insert user_nfts
-    await connection.execute(
-      `INSERT INTO user_nfts (user_id, card_id, quantity) 
-       VALUES (?, ?, 1)
-       ON DUPLICATE KEY UPDATE quantity = quantity + 1, last_synced_at = NOW()`,
-      [userId, cardId]
-    );
+  // Step 4: Update DB with transaction hash (quick DB operation)
+  await pool.execute(
+    "UPDATE pack_cards SET mint_transaction_hash = ?, minted_at = NOW() WHERE id = ?",
+    [txHash, packCardId]
+  );
 
-    // Log transaction
-    await connection.execute(
-      `INSERT INTO transactions_log 
-       (user_id, transaction_type, transaction_hash, from_address, to_address, status, metadata) 
-       VALUES (?, 'mint', ?, ?, ?, 'confirmed', ?)`,
-      [
-        userId,
-        txHash,
-        config.deployerWallet?.address || "",
-        walletAddress,
-        JSON.stringify({ cardId, rarity }),
-      ]
-    );
+  // Update or insert user_nfts
+  await pool.execute(
+    `INSERT INTO user_nfts (user_id, card_id, quantity) 
+     VALUES (?, ?, 1)
+     ON DUPLICATE KEY UPDATE quantity = quantity + 1, last_synced_at = NOW()`,
+    [userId, cardId]
+  );
 
-    return {
-      success: true,
-      transactionHash: txHash,
-      cardId,
-      rarity: packCard.card_rarity,
-    };
-  });
+  // Log transaction
+  await pool.execute(
+    `INSERT INTO transactions_log 
+     (user_id, transaction_type, transaction_hash, from_address, to_address, status, metadata) 
+     VALUES (?, 'mint', ?, ?, ?, 'confirmed', ?)`,
+    [
+      userId,
+      txHash,
+      config.deployerWallet?.address || "",
+      walletAddress,
+      JSON.stringify({ cardId, rarity }),
+    ]
+  );
+
+  return {
+    success: true,
+    transactionHash: txHash,
+    cardId,
+    rarity: packCard.card_rarity,
+  };
 }
 
 /**
